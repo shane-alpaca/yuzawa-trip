@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>湯澤滑雪＋東京跨年</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f1efe9;--card:#fff;--ink:#1a1a1a;--mute:#66625b;--line:#e9e5dc;--sky:#8fd0ff;--lime:#d8f56a;--orange:#ff9a66;--red:#c92f25;--en:"Archivo","Noto Sans TC",sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:start;touch-action:manipulation}
+h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+[hidden]{display:none!important}
+.w{width:100%;max-width:1080px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+
+header{flex:none;position:relative;z-index:5;background:var(--bg)}
+.top{display:flex;align-items:center;gap:12px;height:54px}
+.brand{font-weight:900;font-size:17px;text-decoration:none;margin-inline-end:auto}
+.mbtn{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;background:var(--ink);color:#fff;font-weight:700;font-size:15px}
+.mbtn svg{width:18px;height:18px}
+.tnav{display:none;gap:4px}
+.tnav a,.menu a{text-decoration:none;font-weight:700}
+.tnav a{padding:9px 16px;border-radius:22px}.tnav a[aria-current=page]{background:var(--ink);color:#fff}
+.menu{position:absolute;z-index:2;top:56px;inset-inline-end:max(16px,calc((100% - 1080px)/2 + 16px));width:220px;padding:8px;border-radius:20px;background:var(--card);box-shadow:0 12px 40px #0003;animation:pop .16s ease-out}
+.menu a{display:block;padding:12px 16px;border-radius:14px}.menu a[aria-current=page]{background:var(--bg)}
+@keyframes pop{from{opacity:0;transform:translateY(-8px)}}
+.prep{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;margin-bottom:6px;border-radius:16px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px;line-height:1.35}
+.prep b{color:var(--lime)}.prep .go{margin-inline-start:auto;flex:none;font-weight:700}
+
+.days{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:4px 10px;position:relative}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:1 0 62px;padding:6px 2px 7px;border-radius:16px;text-align:center;line-height:1.25;color:var(--mute);transition:background .2s,color .2s}
+.days b{display:block;font:800 18px/1.2 var(--en);color:var(--ink)}
+.days span{display:block;font-size:13px;white-space:nowrap}
+.days [aria-current=true]{background:var(--c);color:var(--ink)}
+.days button{position:relative}.days .tdy::after{content:"";position:absolute;top:9px;inset-inline-end:14px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+
+main{flex:1;min-height:0;position:relative}
+.page{height:100%;display:none;overflow-y:auto;overscroll-behavior-y:contain;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.page.on{display:block}
+#p-trip{padding:0;overflow:hidden}
+.pager{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.pager::-webkit-scrollbar{display:none}
+.panel{flex:0 0 100%;height:100%;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-align:start;scroll-snap-stop:always;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.panel .w{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.col{display:grid;gap:10px;align-content:start;grid-template-columns:minmax(0,1fr)}
+
+.sum{display:flex;align-items:center;gap:10px;width:100%;padding:11px 16px;border-radius:18px;background:var(--c)}
+.sum>span:first-child{flex:1}
+.sum b{display:block;font-weight:900;font-size:18px;line-height:1.35}
+.sum small{display:block;font-size:14px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum .wx{flex:none;padding:6px 12px;border-radius:16px;background:#fff9;font-size:14px;font-weight:700}
+.card{background:var(--card);border-radius:20px;overflow:hidden}
+.note summary,.note li{display:flex;gap:10px;align-items:baseline;padding:10px 16px;font-size:15px;line-height:1.5}
+.note summary{cursor:pointer;list-style:none}.note summary::-webkit-details-marker{display:none}
+.note b{flex:none;color:var(--red)}
+.note .one{flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note[open] .one{display:block}
+.note .n{flex:none;font-size:14px;color:var(--mute);font-weight:500}
+.note[open] .n{visibility:hidden}
+.note li{padding-top:0}
+.plans{display:flex;gap:4px;padding:4px;border-radius:18px;background:#e4e0d6}
+.plans button{flex:1;min-height:44px;padding:4px;border-radius:14px;text-align:center;font-weight:700;font-size:15px;line-height:1.25;color:var(--mute)}
+.plans button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0002}
+.plans em{display:block;font-style:normal;font-size:13px;font-weight:500}
+.alt{padding:0 6px;font-size:14px;color:var(--mute)}
+
+.st{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:8px 12px 8px 16px;border-top:1px solid var(--line);transition:background .15s}
+li:first-child>.st{border-top:0}
+button.st:active{background:#f4f2ec}
+.st time{flex:0 0 52px;font:600 15px/1.3 var(--en);color:var(--mute)}
+.st .m{flex:1;line-height:1.4}.st .m b{font-size:16px;font-weight:700}
+.st small{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st svg{flex:none;width:18px;height:18px;color:#a39e94}
+.tag{display:inline-block;margin-inline-end:6px;padding:0 7px;border-radius:8px;background:#fde3e0;color:var(--red);font-size:13px;font-weight:700;vertical-align:1px}
+.next>.st{background:color-mix(in srgb,var(--c) 38%,#fff)}
+.next .m b::before{content:"接下來";display:inline-block;margin-inline-end:6px;padding:0 7px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px;vertical-align:1px}
+.ttl{padding:14px 16px 8px;font-size:16px;font-weight:900}
+.mapimg{display:block;width:100%}.mapimg img{display:block;width:100%;aspect-ratio:1500/820;object-fit:cover}
+.dl{display:grid;gap:6px;padding:0 16px 14px}.dl li{padding-inline-start:16px;position:relative;font-size:15px}
+.dl li::before{content:"";position:absolute;inset-inline-start:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:#a39e94}
+.act{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 18px;border-radius:24px;background:var(--bg);font-weight:700;text-decoration:none;text-align:center}
+.act.big{min-height:54px;border-radius:27px;background:var(--ink);color:#fff;font-size:17px}
+.act svg{width:20px;height:20px;flex:none}
+.pad{padding:12px 16px 16px}
+.pn{display:flex;gap:10px}.pn button{flex:1;padding:10px 16px;border-radius:18px;background:#e4e0d6;font-weight:700;line-height:1.4}
+.pn small{display:block;font-weight:400;font-size:14px;color:var(--mute)}.pn .r{text-align:end}
+
+.h{padding:18px 4px 10px}.h h2{font-size:24px;line-height:1.3;font-weight:900}.h p{color:var(--mute);font-size:15px}
+.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.hc{display:flex;flex-direction:column}.hc .hd{padding:14px 16px;background:var(--c)}.hc h3{font-size:19px;line-height:1.35;font-weight:900}
+.hc .dl{padding-top:14px}.hc .pad{margin-top:auto;padding-top:0}
+.it{padding:14px 16px}.it h4{font-size:16px;font-weight:700}.it p{font-size:15px;color:var(--mute)}
+.chk{display:grid;grid-template-columns:44px minmax(0,1fr);align-content:start}
+.chk input{appearance:none;width:26px;height:26px;margin:14px 0 0 14px;border:2px solid #a39e94;border-radius:9px;background:#fff;cursor:pointer}
+.chk input:checked{border-color:var(--ink);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d8f56a' stroke-width='4'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/18px no-repeat}
+.chk label{padding:14px 16px;cursor:pointer}.chk h4{font-size:16px}.chk p{font-size:15px;color:var(--mute)}
+.chk.done h4{text-decoration:line-through;color:var(--mute)}
+.chk .x{grid-column:2;padding:0 16px 14px;display:flex;gap:8px;flex-wrap:wrap}
+.foot{padding:18px 4px 0;font-size:14px;color:var(--mute)}
+
+dialog{border:0;padding:0;color:inherit}
+dialog::backdrop{background:#0007;animation:fade .2s}@keyframes fade{from{opacity:0}}
+#sheet{width:100%;max-width:560px;max-height:86%;margin:auto auto 0;border-radius:26px 26px 0 0;background:var(--card);overflow:hidden}
+#sheet[open]{display:flex;flex-direction:column;animation:up .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.grab{flex:none;display:flex;align-items:center;justify-content:center;height:44px;position:relative;touch-action:none}
+.grab::before{content:"";width:44px;height:5px;border-radius:3px;background:#cbc6bb}
+.close{position:absolute;top:4px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;text-align:center;font-size:26px;line-height:44px;color:var(--mute)}
+.sc{overflow-y:auto;overscroll-behavior:contain;padding:0 20px 20px}
+.sc h3{font-size:22px;line-height:1.35;font-weight:900}.sc h4{margin:18px 0 6px;font-size:16px}
+.sc .when{font:600 16px/1.4 var(--en);color:var(--mute)}.sc .dl{padding:0}.sc h3+.dl,.sc p+.dl{margin-top:14px}
+.sc .dl li{font-size:16px}
+.wear{margin-top:12px;padding:12px 16px;border-radius:16px;background:var(--bg)}
+.ft{flex:none;display:grid;gap:8px;padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px))}.ft:empty{display:none}
+#lb{width:100%;max-width:none;height:100%;max-height:none;background:#111;color:#fff}
+#lb .pan{height:100%;overflow:auto;display:flex;align-items:center}
+#lb img{flex:none;height:min(70vh,820px);max-width:none;margin:auto}
+#lb .close{position:fixed;top:12px;background:#fff;color:#111;z-index:1}
+#lb p{position:fixed;bottom:22px;width:100%;text-align:center;font-size:15px;pointer-events:none}
+@media(min-width:800px){.tnav{display:flex}.mbtn,.menu{display:none}
+ .panel .w{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}.panel .full{grid-column:1/-1}
+ #sheet{margin:auto;border-radius:26px}}
+@media(prefers-reduced-motion:reduce){*,::backdrop{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="w top">
+    <a class="brand" href="#trip">湯澤滑雪＋東京跨年</a>
+    <nav class="tnav" aria-label="主選單" id="tnav"></nav>
+    <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>選單</button>
+  </div>
+  <nav class="menu" id="menu" aria-label="選單" hidden></nav>
+  <div id="tripbar">
+    <div class="w"><a class="prep" id="prep" href="#prep" hidden></a></div>
+    <div class="w"><div class="days" id="days" role="group" aria-label="選擇日期"></div></div>
+  </div>
+</header>
+<main>
+  <section class="page" id="p-trip" aria-label="每日行程"><div class="pager" id="pager"></div></section>
+  <section class="page" id="p-stay"><div class="w">
+    <div class="h"><h2>住宿</h2><p>三間都訂好了。</p></div><div class="g" id="hotels"></div>
+    <div class="h"><h2>滑雪方案</h2><p>今年雪況不好，12/27–29 依雪場開放狀況選方案。每晚看官網再決定，以群組通知為準。</p></div><div class="g" id="planinfo"></div>
+    <div id="skilink" style="margin-top:10px"></div>
+  </div></section>
+  <section class="page" id="p-prep"><div class="w">
+    <div class="h"><h2>出發前要做的事</h2><p>打勾只記在你自己的手機上。</p></div><div class="g" id="todo"></div>
+    <div class="h"><h2>打包清單</h2></div><div class="g" id="pack"></div>
+    <div class="h"><h2>日本跨年習俗</h2></div><div class="g" id="culture"></div>
+    <p class="foot" id="foot"></p>
+  </div></section>
+</main>
+<dialog id="sheet" aria-labelledby="sheett"><div class="grab" id="grab"><button class="close" data-close aria-label="關閉">×</button></div><div class="sc" id="sc"></div><div class="ft" id="ft"></div></dialog>
+<dialog id="lb" aria-label="路線圖"><button class="close" data-close aria-label="關閉">×</button><div class="pan"><img id="lbimg" alt=""></div><p>左右滑動看整張圖</p></dialog>
+
+<script src="data.js"></script>
+<script>
+{
+const T = window.TRIP, $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k){try{return JSON.parse(localStorage.getItem('yz-'+k))}catch(e){return null}}, set(k,v){try{localStorage.setItem('yz-'+k,JSON.stringify(v))}catch(e){}} };
+const col = i => `var(--${i < 2 ? 'sky' : i < 5 ? 'lime' : 'orange'})`;
+const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const ext = (url, txt, big) => `<a class="act${big ? ' big' : ''}" href="${esc(url)}" target="_blank" rel="noopener">${txt}</a>`;
+const ul = a => `<ul class="dl">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+
+// Day index of the trip by the phone's own clock: negative before departure, 9+ after.
+const dayNow = () => { const n = new Date(); return Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(2026,11,25)) / 864e5); };
+const inTrip = i => i >= 0 && i < T.days.length;
+let today = dayNow(), cur = inTrip(today) ? today : 0, plan = store.get('plan') || {}, done = store.get('todo') || {};
+
+const planOf = d => { if (!d.plans) return null; const k = plan[d.id]; return d.plans[k] ? k : T.current[d.id]; };
+const bodyOf = d => d.plans ? Object.assign({}, d, d.plans[planOf(d)]) : d;
+const tempOf = w => w.slope || (w.t.match(/-?\d+°\/-?\d+°/) || [''])[0];
+
+const links = [['trip','每日行程'],['stay','住宿・方案'],['prep','準備清單']].map(a => `<a href="#${a[0]}" data-p="${a[0]}">${a[1]}</a>`).join('') + (T.skiLink ? `<a href="${esc(T.skiLink[1])}" target="_blank" rel="noopener">雪場整理 ↗</a>` : '');
+$('tnav').innerHTML = $('menu').innerHTML = links;
+$('days').innerHTML = T.days.map((d,i) => `<button data-day="${i}" style="--c:${col(i)}"><span>${esc(d.dow)}</span><b>${esc(d.date)}</b><span>${esc(d.short.split('・')[0])}</span></button>`).join('');
+$('pager').innerHTML = T.days.map((d,i) => `<div class="panel" id="day${i}" style="--c:${col(i)}" role="group" aria-label="${esc(d.date)} ${esc(d.short)}"></div>`).join('');
+
+const row = (s, i, j) => {
+  const inner = `<time>${esc(s.t)}</time><span class="m">${s.key ? '<span class="tag">重要</span>' : ''}<b>${esc(s.n)}</b>${s.s ? `<small>${esc(s.s)}</small>` : ''}</span>`;
+  return `<li data-row="${j}">${s.more.length || s.map ? `<button class="st" data-step="${i},${j}" aria-haspopup="dialog">${inner}${CHEV}</button>` : `<div class="st">${inner}</div>`}</li>`;
+};
+function render(i){
+  const d = T.days[i], b = bodyOf(d), p = planOf(d), h = d.hotel != null ? T.hotels[d.hotel] : null, n = d.notice || [];
+  const pv = T.days[i-1], nx = T.days[i+1];
+  $('day'+i).innerHTML = `<div class="w">
+    <button class="sum full" data-wx="${i}" aria-haspopup="dialog"><span><b>${esc(d.area)}</b><small>${esc(tempOf(d.wx))} ${esc(d.wx.sky.split('，')[0])}・${h ? '住 '+esc(h.name) : '回台灣'}</small></span><span class="wx">天氣穿著</span></button>
+    <div class="col">
+      ${n.length ? `<details class="card note"><summary><b>${esc(n[0][0])}</b><span class="one">${esc(n[0][1])}</span>${n.length > 1 ? `<span class="n">還有 ${n.length-1} 則</span>` : ''}</summary>${n.length > 1 ? `<ul>${n.slice(1).map(x => `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul>` : ''}</details>` : ''}
+      ${p ? `<div class="plans" role="group" aria-label="滑雪方案">${Object.keys(d.plans).sort().map(k => `<button data-plan="${i},${k}" aria-pressed="${k===p}">${k} ${esc(T.planInfo[k].name)}${k===T.current[d.id] ? '<em>目前方案</em>' : '<em>備案</em>'}</button>`).join('')}</div>${p !== T.current[d.id] ? `<p class="alt">這是備案：${esc(T.planInfo[p].when)}才走這個。</p>` : ''}` : ''}
+      <ol class="card">${b.steps.map((s,j) => row(s,i,j)).join('')}</ol>
+    </div>
+    <div class="col">
+      ${b.img || b.route ? `<div class="card">${b.img ? `<button class="mapimg" data-img="${esc(b.img)}" aria-label="放大 ${esc(d.date)} 路線圖"><img src="maps/${esc(b.img)}.webp" alt="${esc(d.date)} 路線圖" loading="lazy"></button>` : ''}${b.route ? `<div class="pad">${ext(b.route, PIN+'用 Google Maps 開整天路線')}</div>` : ''}</div>` : ''}
+      ${d.eat && d.eat.length ? `<div class="card"><h3 class="ttl">吃什麼</h3>${ul(d.eat)}</div>` : ''}
+      ${b.extra && b.extra.length ? `<div class="card"><h3 class="ttl">其他選項</h3>${ul(b.extra)}</div>` : ''}
+      <div class="pn">${pv ? `<button data-day="${i-1}"><small>前一天</small>${esc(pv.date)} ${esc(pv.short.split('・')[0])}</button>` : ''}${nx ? `<button class="r" data-day="${i+1}"><small>下一天</small>${esc(nx.date)} ${esc(nx.short.split('・')[0])}</button>` : ''}</div>
+    </div></div>`;
+}
+T.days.forEach((d,i) => render(i));
+
+// "Next up": first stop today whose clock time is still ahead.
+function markNext(){
+  document.querySelectorAll('.next').forEach(e => e.classList.remove('next'));
+  document.querySelectorAll('#days button').forEach((b,i) => b.classList.toggle('tdy', i === today));
+  if (!inTrip(today)) return null;
+  const n = new Date(), m = n.getHours()*60 + n.getMinutes();
+  const j = bodyOf(T.days[today]).steps.findIndex(s => { const x = /^(\d\d)(?::(\d\d))?/.exec(s.t); return x && x[1]*60 + +(x[2]||0) >= m; });
+  const li = j < 0 ? null : document.querySelector(`#day${today} [data-row="${j}"]`);
+  if (li) li.classList.add('next');
+  return li;
+}
+function setCur(i){
+  cur = i;
+  const bs = [...document.querySelectorAll('#days button')], b = bs[i], g = $('days');
+  bs.forEach((x,k) => x.setAttribute('aria-current', k === i));
+  g.scrollTo({left: b.offsetLeft - (g.clientWidth - b.offsetWidth)/2, behavior: calm.matches ? 'auto' : 'smooth'});
+}
+const pager = $('pager');
+function goDay(i, jump){
+  if (i < 0 || i >= T.days.length) return;
+  if (i === cur && !jump) { $('day'+i).scrollTo({top:0, behavior: calm.matches ? 'auto' : 'smooth'}); }
+  const near = !jump && !calm.matches && Math.abs(i-cur) === 1;
+  pager.scrollTo({left: i*pager.clientWidth, behavior: near ? 'smooth' : 'instant'});
+  setCur(i);
+}
+let glide = 0;
+pager.addEventListener('scroll', () => {
+  cancelAnimationFrame(glide);
+  glide = requestAnimationFrame(() => { const w = pager.clientWidth; if (!w) return; const x = pager.scrollLeft/w, i = Math.round(x); if (i !== cur && Math.abs(x-i) < .35 && T.days[i]) setCur(i); });
+}, {passive:true});
+let lastW = 0;
+const ro = new ResizeObserver(() => { const w = pager.clientWidth; if (w && w !== lastW) { lastW = w; pager.scrollTo({left: cur*w, behavior:'instant'}); } });
+ro.observe(pager);
+
+function prepBar(){
+  const b = $('prep'), n = T.todo.filter((t,i) => done[i]).length; b.hidden = today >= 0;
+  b.innerHTML = `<span><b>${-today} 天</b>後出發・準備清單完成 ${n}/${T.todo.length}</span><span class="go">去看看 ›</span>`;
+}
+
+$('hotels').innerHTML = T.hotels.map((h,i) => `<div class="card hc" style="--c:${col([0,2,5][i])}"><div class="hd"><h3>${esc(h.name)}</h3>${esc(h.nights)}<br>${esc(h.kicker)}</div>${ul(h.points)}<div class="pad">${ext(h.map, PIN+'開地圖')}</div></div>`).join('');
+$('planinfo').innerHTML = Object.entries(T.planInfo).map(([k,p]) => `<div class="card it"><h4>${esc(k)} ${esc(p.name)}</h4><p>${esc(p.when)}</p></div>`).join('');
+if (T.skiLink) $('skilink').innerHTML = ext(T.skiLink[1], esc(T.skiLink[0])+' ↗').replace('class="act"','class="act card"');
+$('todo').innerHTML = T.todo.map((t,i) => `<div class="card chk ${done[i]?'done':''}"><input type="checkbox" id="todo${i}" data-i="${i}" ${done[i]?'checked':''}><label for="todo${i}"><h4>${esc(t[0])}</h4><p>${esc(t[1])}</p></label>${t[2]||t[3] ? `<div class="x">${t[3]==='ins' ? '<button class="act" data-ins>保險怎麼買</button>' : ''}${t[2] ? ext(t[2],'開啟網站 ↗') : ''}</div>` : ''}</div>`).join('');
+const cards = a => a.map(p => `<div class="card it"><h4>${esc(p[0])}</h4><p>${esc(p[1])}</p></div>`).join('');
+$('pack').innerHTML = cards(T.pack); $('culture').innerHTML = cards(T.culture);
+$('foot').textContent = `資料更新：${T.updated}（來自行程白板）。時間和方案以群組通知為準。`;
+
+const sheet = $('sheet'), lb = $('lb');
+function openSheet(html, foot = ''){ $('sc').innerHTML = html; $('ft').innerHTML = foot; sheet.style.transform = ''; sheet.showModal(); $('sc').scrollTop = 0; }
+function closeSheet(){
+  if (!sheet.open) return;
+  if (calm.matches || !sheet.animate) { sheet.close(); return; }
+  const a = sheet.animate([{transform: sheet.style.transform || 'none'},{transform:'translateY(100%)'}], {duration:180, easing:'ease-in'});
+  a.onfinish = () => { sheet.close(); sheet.style.transform = ''; };
+}
+const stepSheet = (i, j) => { const s = bodyOf(T.days[i]).steps[j];
+  openSheet(`<div class="when">${esc(T.days[i].date)} ${esc(s.t)}</div><h3 id="sheett">${esc(s.n)}</h3>${s.key ? '<span class="tag">重要</span>' : ''}${s.s ? `<p>${esc(s.s)}</p>` : ''}${s.more.length ? ul(s.more) : ''}`, s.map ? ext(s.map, PIN+'開地圖', 1) : ''); };
+const wxSheet = i => { const d = T.days[i], w = d.wx, h = d.hotel != null ? T.hotels[d.hotel] : null;
+  openSheet(`<div class="when">${esc(d.date)} 週${esc(d.dow)}・${esc(d.area)}</div><h3 id="sheett">${esc(tempOf(w))} ${esc(w.sky)}</h3><p>${w.slope ? '上面是雪場白天溫度。' : ''}${esc(w.t)}・降雨 ${esc(w.rain)}</p>${w.snow ? ul(w.snow.map(r => `${r[0]}：${r[1]}${r[2] ? '，'+r[2] : ''}`)) : ''}<h4>怎麼穿</h4><div class="wear" style="margin-top:0">${esc(w.wear)}</div>${h ? `<h4>今晚住 ${esc(h.name)}</h4><p>${esc(h.note)}</p>` : ''}`, h ? ext(h.map, PIN+'開飯店地圖', 1) : ''); };
+const insSheet = () => { const I = T.insurance; openSheet(`<h3 id="sheett">${esc(I.title)}</h3><p>${esc(I.lead)}</p>${I.sections.map(s => `<h4>${esc(s[0])}</h4>${ul(s[1])}`).join('')}<h4>相關網站</h4><div style="display:grid;gap:8px">${I.links.map(l => ext(l[1], esc(l[0])+' ↗')).join('')}</div>`); };
+
+// Drag the sheet down to close: from the handle, or from the content once it is scrolled to its top.
+let y0 = null, t0 = 0, dy = 0;
+sheet.addEventListener('touchstart', e => { const c = e.target.closest('.sc'); y0 = e.touches.length === 1 && (!c || c.scrollTop <= 0) ? e.touches[0].clientY : null; t0 = e.timeStamp; dy = 0; }, {passive:true});
+sheet.addEventListener('touchmove', e => {
+  if (y0 === null) return;
+  const v = e.touches[0].clientY - y0;
+  if (v <= 0 && !dy) { if (v < -4) y0 = null; return; }
+  dy = Math.max(0, v); if (e.cancelable) e.preventDefault(); sheet.style.transform = `translateY(${dy}px)`;
+}, {passive:false});
+const endDrag = e => { if (y0 === null) return; y0 = null; if (!dy) return;
+  if (e.type === 'touchend' && (dy > 110 || (dy > 30 && dy/(e.timeStamp-t0) > .6))) closeSheet();
+  else { if (!calm.matches) sheet.animate([{transform:sheet.style.transform},{transform:'none'}], {duration:160, easing:'ease-out'}); sheet.style.transform = ''; } };
+sheet.addEventListener('touchend', endDrag); sheet.addEventListener('touchcancel', endDrag);
+sheet.addEventListener('cancel', e => { e.preventDefault(); closeSheet(); });
+
+function show(){
+  const h = location.hash.slice(1), pg = h === 'stay' || h === 'prep' ? h : 'trip';
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'p-'+pg));
+  document.querySelectorAll('[data-p]').forEach(a => a.setAttribute('aria-current', a.dataset.p === pg ? 'page' : 'false'));
+  $('tripbar').hidden = pg !== 'trip';
+  if (pg === 'trip') goDay(/^d[1-9]$/.test(h) ? h[1]-1 : cur, true); else $('p-'+pg).scrollTop = 0;
+}
+const setMenu = o => { $('menu').hidden = !o; $('mbtn').setAttribute('aria-expanded', o); };
+document.addEventListener('click', e => {
+  const q = s => e.target.closest(s); let x;
+  if (q('#mbtn')) { setMenu($('menu').hidden); return; }
+  if (!q('#menu') || q('a')) setMenu(false);
+  if (x = q('a[href^="#"]')) { if (location.hash === x.getAttribute('href')) { e.preventDefault(); show(); } return; }
+  if (x = q('[data-day]')) { goDay(+x.dataset.day); return; }
+  if (x = q('[data-step]')) { stepSheet(...x.dataset.step.split(',')); return; }
+  if (x = q('[data-wx]')) { wxSheet(+x.dataset.wx); return; }
+  if (x = q('[data-plan]')) { const [i,k] = x.dataset.plan.split(','); plan[T.days[i].id] = k; store.set('plan', plan); render(+i); markNext(); document.querySelector(`[data-plan="${i},${k}"]`).focus({preventScroll:true}); return; }
+  if (q('[data-ins]')) { insSheet(); return; }
+  if (x = q('[data-img]')) { $('lbimg').src = `maps/${x.dataset.img}.webp`; $('lbimg').alt = x.firstElementChild.alt; lb.showModal(); return; }
+  if (x = q('[data-close]')) { if (x.closest('#lb')) lb.close(); else closeSheet(); return; }
+  if (e.target === sheet) closeSheet();
+});
+$('todo').addEventListener('change', e => { done[e.target.dataset.i] = e.target.checked; store.set('todo', done); e.target.closest('.chk').classList.toggle('done', e.target.checked); prepBar(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') setMenu(false);
+  if (sheet.open || lb.open || !$('p-trip').classList.contains('on')) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); goDay(cur-1); } if (e.key === 'ArrowRight') { e.preventDefault(); goDay(cur+1); }
+});
+addEventListener('hashchange', show);
+// A phone keeps the tab open overnight: on return, move to the new day.
+const tick = () => { const n = dayNow(); if (n !== today) { today = n; prepBar(); if (inTrip(n) && $('p-trip').classList.contains('on') && !sheet.open) goDay(n, true); } markNext(); };
+setInterval(tick, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+addEventListener('claude:export', e => e.detail.setRows('#pager', T.days.flatMap(d => bodyOf(d).steps.map(s => ({日期:d.date, 時間:s.t, 行程:s.n, 說明:[s.s, ...s.more].filter(Boolean).join('；'), 地圖:s.map})))));
+
+prepBar(); show();
+const nx = markNext(); if (nx && cur === today) { const p = $('day'+today); p.scrollTop = Math.max(0, nx.getBoundingClientRect().top - p.getBoundingClientRect().top - p.clientHeight*.4); }
+}
+</script>
+</body>
+</html>
