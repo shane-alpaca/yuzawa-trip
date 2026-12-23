@@ -12,7 +12,7 @@ window.TRIP = {
 
   // 出發前每個人要做的事
   todo: [
-    ['Visit Japan Web 入境登記', '出發前 6 小時以上完成，QR code 截圖存手機。航班和住宿怎麼填，點「要填的資料」，一格一格複製', 'https://www.vjw.digital.go.jp/main/#/vjwplo001', 'vjw'],
+    ['Visit Japan Web 入境登記', '出發前 6 小時以上完成，QR code 截圖存手機', 'https://www.vjw.digital.go.jp/main/#/vjwplo001'],
     ['旅平險＋不便險', '大家都會保青達的滑雪保險，但它只保滑雪那幾天。整趟旅程的旅平險＋不便險＋海外醫療要自己另外買，點「保險怎麼買」看說明', '', 'ins'],
     ['eSIM / 網卡', '9 天日本上網', ''],
     ['護照、信用卡、日幣', 'Suica 出發前就要準備好，餘額至少 ¥1,267：12/25 一到成田搭 Skyliner 就要刷。東京市區搭車也會用；占卜牆只收卡或 Suica', ''],
@@ -45,7 +45,7 @@ window.TRIP = {
       hotel: 0, img: 'day1',
       notice: [
         ['線上報到', '國泰 CX450 可以線上報到和選位了：會員現在就能辦，非會員 12/24 12:50 起。用國泰 App 或官網，想坐一起的人先約好再選'],
-        ['出發前', '起飛 6 小時前完成 Visit Japan Web，入境 QR code 截圖存手機；要填的航班和住宿資料在「準備清單」'],
+        ['出發前', '起飛 6 小時前完成 Visit Japan Web，入境 QR code 截圖存手機'],
         ['Skyliner', '出關後一個人用手機買 6 張無票券，不用排櫃檯；每個人刷自己的 Suica 進站，餘額至少 ¥1,267'],
         ['新幹線', '坐上 Skyliner 後再用手機買上野 → 高崎，買不到 6 張連位就搭自由席'],
         ['晚餐', '建議先線上訂高崎屋 本店 21:30、6 人包廂；週五又是忘年會旺季，入境延誤就打電話說晚到']
@@ -554,29 +554,6 @@ window.TRIP = {
     ]
   },
 
-  // Visit Japan Web 要填的資料：點一格就複製
-  vjw: {
-    title: 'Visit Japan Web 要填的資料',
-    lead: '點一格就會複製，再到 Visit Japan Web 貼上。護照號碼等個人資料請自己填。',
-    sections: [
-      ['行程', [
-        ['旅程名稱', '東京遊'],
-        ['抵達日期', '2026/12/25'],
-        ['航空公司', 'CX', 'Cathay Pacific'],
-        ['航班號碼', '450'],
-        ['出發地', 'TAIPEI']
-      ]],
-      ['日本住宿', [
-        ['Postal code', '3700848'],
-        ['Prefecture', 'GUMMA KEN'],
-        ['City', 'TAKASAKI SHI'],
-        ['Address', 'TSURUMICHO 2-2'],
-        ['Hotel', 'TOYOKO INN TAKASAKI EKI NISHIGUCHI 1'],
-        ['Phone', '81273241045']
-      ]]
-    ],
-    link: 'https://www.vjw.digital.go.jp/main/#/vjwplo001'
-  },
 
   culture: [
     ['年越しそば', '12/31 吃跨年蕎麥麵，象徵長壽、斬斷厄運；要在午夜 0 點前吃完'],
