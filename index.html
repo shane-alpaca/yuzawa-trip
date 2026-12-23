@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>湯澤滑雪＋東京跨年</title>
-<meta name="description" content="朋友自用的旅遊行程，不是官方網站，不需要登入，也不會請你填寫資料。">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -208,7 +207,6 @@ function render(i){
       ${d.eat && d.eat.length ? `<div class="card"><h3 class="ttl">吃什麼</h3>${ul(d.eat)}</div>` : ''}
       ${b.extra && b.extra.length ? `<div class="card"><h3 class="ttl">其他選項</h3>${ul(b.extra)}</div>` : ''}
       <div class="pn">${pv ? `<button data-day="${i-1}"><small>前一天</small>${esc(pv.date)} ${esc(pv.short.split('・')[0])}</button>` : ''}${nx ? `<button class="r" data-day="${i+1}"><small>下一天</small>${esc(nx.date)} ${esc(nx.short.split('・')[0])}</button>` : ''}</div>
-      <p class="foot">朋友自用的旅遊行程，不是官方網站，不需要登入，也不會請你填寫資料。</p>
     </div></div>`;
 }
 T.days.forEach((d,i) => render(i));
@@ -258,7 +256,7 @@ if (T.skiLink) $('skilink').innerHTML = ext(T.skiLink[1], esc(T.skiLink[0])+' �
 $('todo').innerHTML = T.todo.map((t,i) => `<div class="card chk ${done[i]?'done':''}"><input type="checkbox" id="todo${i}" data-i="${i}" ${done[i]?'checked':''}><label for="todo${i}"><h4>${esc(t[0])}</h4><p>${esc(t[1])}</p></label>${t[2]||t[3] ? `<div class="x">${t[3]==='ins' ? '<button class="act" data-ins>保險怎麼買</button>' : ''}${t[2] ? ext(t[2],'開啟網站 ↗') : ''}</div>` : ''}</div>`).join('');
 const cards = a => a.map(p => `<div class="card it"><h4>${esc(p[0])}</h4><p>${esc(p[1])}</p></div>`).join('');
 $('pack').innerHTML = cards(T.pack); $('culture').innerHTML = cards(T.culture);
-$('foot').textContent = `資料更新：${T.updated}（來自行程白板）。時間和方案以群組通知為準。這是朋友自用的旅遊行程，不是官方網站，不需要登入，也不會請你填寫資料。`;
+$('foot').textContent = `資料更新：${T.updated}（來自行程白板）。時間和方案以群組通知為準。`;
 
 const sheet = $('sheet'), lb = $('lb');
 function openSheet(html, foot = ''){ $('sc').innerHTML = html; $('ft').innerHTML = foot; sheet.style.transform = ''; sheet.showModal(); $('sc').scrollTop = 0; }
