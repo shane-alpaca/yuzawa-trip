@@ -86,6 +86,7 @@ button.st:active{background:#f4f2ec}
 .dl li::before{content:"";position:absolute;inset-inline-start:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:#a39e94}
 .act{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 18px;border-radius:24px;background:var(--bg);font-weight:700;text-decoration:none;text-align:center}
 .act.big{min-height:54px;border-radius:27px;background:var(--ink);color:#fff;font-size:17px}
+.act.guide{width:100%;background:#fff}
 .act svg{width:20px;height:20px;flex:none}
 .pad{padding:12px 16px 16px}
 .pn{display:flex;gap:10px}.pn button{flex:1;padding:10px 16px;border-radius:18px;background:#e4e0d6;font-weight:700;line-height:1.4}
@@ -201,6 +202,7 @@ function render(i){
     <div class="col">
       ${n.length ? `<details class="card note"><summary><b>${esc(n[0][0])}</b><span class="one">${esc(n[0][1])}</span>${n.length > 1 ? `<span class="n">還有 ${n.length-1} 則</span>` : ''}</summary>${n.length > 1 ? `<ul>${n.slice(1).map(x => `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul>` : ''}</details>` : ''}
       ${p ? `<div class="plans" role="group" aria-label="滑雪方案">${Object.keys(d.plans).sort().map(k => `<button data-plan="${i},${k}" aria-pressed="${k===p}">${k} ${esc(T.planInfo[k].name)}${k===T.current[d.id] ? '<em>目前方案</em>' : '<em>備案</em>'}</button>`).join('')}</div>${p !== T.current[d.id] ? `<p class="alt">這是備案：${esc(T.planInfo[p].when)}才走這個。</p>` : ''}` : ''}
+      ${d.guide ? `<button class="act guide" data-guide="${esc(d.guide)}" aria-haspopup="dialog">${esc(T[d.guide].title)}</button>` : ''}
       <ol class="card">${b.steps.map((s,j) => row(s,i,j)).join('')}</ol>
     </div>
     <div class="col">
@@ -276,7 +278,8 @@ const vjwSheet = () => { const V = T.vjw; openSheet(`<h3 id="sheett">${esc(V.tit
 const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch (e) {
   const a = document.createElement('textarea'); a.value = t; a.readOnly = true; a.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; sheet.append(a); a.select(); a.setSelectionRange(0, t.length);
   let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} a.remove(); return ok; } };
-const insSheet = () => { const I = T.insurance; openSheet(`<h3 id="sheett">${esc(I.title)}</h3><p>${esc(I.lead)}</p>${I.sections.map(s => `<h4>${esc(s[0])}</h4>${ul(s[1])}`).join('')}<h4>相關網站</h4><div style="display:grid;gap:8px">${I.links.map(l => ext(l[1], esc(l[0])+' ↗')).join('')}</div>`); };
+// Long read opened from a button: T[key] holds title, lead, sections and links.
+const guideSheet = key => { const I = T[key]; openSheet(`<h3 id="sheett">${esc(I.title)}</h3><p>${esc(I.lead)}</p>${I.sections.map(s => `<h4>${esc(s[0])}</h4>${ul(s[1])}`).join('')}<h4>相關網站</h4><div style="display:grid;gap:8px">${I.links.map(l => ext(l[1], esc(l[0])+' ↗')).join('')}</div>`); };
 
 // Drag the sheet down to close: from the handle, or from the content once it is scrolled to its top.
 let y0 = null, t0 = 0, dy = 0;
@@ -310,7 +313,8 @@ document.addEventListener('click', e => {
   if (x = q('[data-step]')) { stepSheet(...x.dataset.step.split(',')); return; }
   if (x = q('[data-wx]')) { wxSheet(+x.dataset.wx); return; }
   if (x = q('[data-plan]')) { const [i,k] = x.dataset.plan.split(','); plan[T.days[i].id] = k; store.set('plan', plan); render(+i); markNext(); document.querySelector(`[data-plan="${i},${k}"]`).focus({preventScroll:true}); return; }
-  if (q('[data-ins]')) { insSheet(); return; }
+  if (q('[data-ins]')) { guideSheet('insurance'); return; }
+  if (x = q('[data-guide]')) { guideSheet(x.dataset.guide); return; }
   if (q('[data-vjw]')) { vjwSheet(); return; }
   if (x = q('[data-copy]')) { const m = x.querySelector('em'); copy(x.dataset.copy).then(ok => { m.textContent = ok ? '已複製' : '長按選取'; x.classList.toggle('ok', ok); setTimeout(() => { m.textContent = '複製'; x.classList.remove('ok'); }, 1600); }); return; }
   if (x = q('[data-img]')) { $('lbimg').src = `maps/${x.dataset.img}.webp`; $('lbimg').alt = x.firstElementChild.alt; lb.showModal(); return; }
