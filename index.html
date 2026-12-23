@@ -268,7 +268,7 @@ function closeSheet(){
   a.onfinish = () => { sheet.close(); sheet.style.transform = ''; };
 }
 const stepSheet = (i, j) => { const s = bodyOf(T.days[i]).steps[j];
-  openSheet(`<div class="when">${esc(T.days[i].date)} ${esc(s.t)}</div><h3 id="sheett">${esc(s.n)}</h3>${s.key ? '<span class="tag">重要</span>' : ''}${s.s ? `<p>${esc(s.s)}</p>` : ''}${s.more.length ? ul(s.more) : ''}`, s.map ? ext(s.map, PIN+'開地圖', 1) : ''); };
+  openSheet(`<div class="when">${esc(T.days[i].date)} ${esc(s.t)}</div><h3 id="sheett">${esc(s.n)}</h3>${s.key ? '<span class="tag">重要</span>' : ''}${s.s ? `<p>${esc(s.s)}</p>` : ''}${s.more.length ? ul(s.more) : ''}`, s.map ? ext(s.map, s.map.includes('skyliner.ec.keisei') ? '開購票頁 ↗' : PIN+'開地圖', 1) : ''); };
 const wxSheet = i => { const d = T.days[i], w = d.wx, h = d.hotel != null ? T.hotels[d.hotel] : null;
   openSheet(`<div class="when">${esc(d.date)} 週${esc(d.dow)}・${esc(d.area)}</div><h3 id="sheett">${esc(tempOf(w))} ${esc(w.sky)}</h3><p>${w.slope ? '上面是雪場白天溫度。' : ''}${esc(w.t)}・降雨 ${esc(w.rain)}</p>${w.snow ? ul(w.snow.map(r => `${r[0]}：${r[1]}${r[2] ? '，'+r[2] : ''}`)) : ''}<h4>怎麼穿</h4><div class="wear" style="margin-top:0">${esc(w.wear)}</div>${h ? `<h4>今晚住 ${esc(h.name)}</h4><p>${esc(h.note)}</p>` : ''}`, h ? ext(h.map, PIN+'開飯店地圖', 1) : ''); };
 const vjwSheet = () => { const V = T.vjw; openSheet(`<h3 id="sheett">${esc(V.title)}</h3><p>${esc(V.lead)}</p>${V.sections.map(s => `<h4>${esc(s[0])}</h4><div class="cps">${s[1].map(f => `<button class="cp" data-copy="${esc(f[1])}"><span><small>${esc(f[0])}</small><b>${esc(f[1])}</b>${f[2] ? ` ${esc(f[2])}` : ''}</span><em aria-live="polite">複製</em></button>`).join('')}</div>`).join('')}`, ext(V.link, '開啟 Visit Japan Web ↗', 1)); };
