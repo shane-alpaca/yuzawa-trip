@@ -7,7 +7,7 @@ const S = (t, n, s, map, more, key) => ({ t, n, s, map, more: more || [], key: k
 const YUZAWA_ST = 'https://maps.app.goo.gl/E4PvukmFoWcSFBCf6';
 
 window.TRIP = {
-  updated: '2026/12/24',
+  updated: '2026/12/25',
   people: '6 人（2 女 4 男）',
 
   // 出發前每個人要做的事
@@ -386,7 +386,7 @@ window.TRIP = {
     },
     {
       id: 'd8', short: '元旦', date: '1/1', dow: '五', n: 8, area: '豐洲＋福袋（待定）', title: '元旦 teamLab＋福袋',
-      hotel: 2, img: 'd8', guide: 'fuku',
+      hotel: 2, img: 'd8', guide: ['fuku', 'mall'],
       notice: [
         ['確定的', '只有 teamLab 13:00，其他 12/31 晚上再決定'],
         ['集合', '早上可以分組，建議 12:40 前在 teamLab 門口會合'],
@@ -418,7 +418,7 @@ window.TRIP = {
         S('15:30', '台場 DiverCity', '服飾、包包福袋，晚餐', G('ダイバーシティ東京プラザ'), [
           '1/1 商店 12:00–19:00，餐廳 12:00–20:00',
           '旁邊 Aqua City 有迪士尼商店，1/1 商店 11:00–21:00',
-          '買什麼看上面的「1/1 福袋攻略」'
+          '買什麼看「1/1 福袋攻略」，附近還有哪些看「1/1 有開的商場」'
         ]),
         S('15:30', '或：晴空塔 Solamachi', '新年特賣、晚餐', G('東京ソラマチ'), [
           '熱門福袋通常中午前就賣完，傍晚以逛街為主',
@@ -503,6 +503,51 @@ window.TRIP = {
       ['各家不便險比較', 'https://pokem.tw/travel-insurance-guide/'],
       ['新安東京海上 試算', 'https://www.tmnewa.com.tw/ec/travel/overseas/count1'],
       ['富邦 旅平＋不便險', 'https://www.fubon.com/insurance/b2c/content/prod_travel/index.html']
+    ]
+  },
+
+  // 1/1 有開的商場（1/1 那天的按鈕打開）；places：[名稱, 商店時間, 餐廳時間, 地圖, 說明]
+  mall: {
+    title: '1/1 有開的商場',
+    lead: '點一間就開地圖。元旦各店時間可能不同，前一天再看一次官網。',
+    places: [
+      ['teamLab 附近（最順路）', [
+        ['Lalaport 豐洲', '10:00–19:00', '11:00–20:00', G('ららぽーと豊洲'), 'teamLab 前吃午餐'],
+        ['有明 Garden', '11:00–19:00', '11:00–19:00', G('有明ガーデン'), '豐洲和台場之間']
+      ]],
+      ['台場（teamLab 後去）', [
+        ['DiverCity', '12:00–19:00', '12:00–20:00', G('ダイバーシティ東京プラザ'), '服飾、包包福袋'],
+        ['Aqua City', '11:00–21:00', '11:00–23:00', G('アクアシティお台場'), 'DiverCity 旁邊'],
+        ['DECKS', '11:00–20:00', '11:00–21:00', G('デックス東京ビーチ'), 'Aqua City 旁邊']
+      ]],
+      ['東京站', [
+        ['動漫角色街', '多數 11:00–18:00，部分 10:00 開', '', G('東京キャラクターストリート'), '去豐洲前可以逛'],
+        ['GRANSTA 東京', '9:00–20:00', '', G('グランスタ東京'), '在改札內']
+      ]],
+      ['其他地方', [
+        ['晴空塔 Solamachi', '10:00–21:00', '11:00–23:00', G('東京ソラマチ'), '早上或傍晚去'],
+        ['池袋 Sunshine City', '11:00–18:00', '11:00–19:00', G('サンシャインシティ'), '離大塚住處近'],
+        ['Laforet 原宿', '11:00–18:00', '', G('ラフォーレ原宿'), '服飾福袋，會繞路'],
+        ['LaQua（後樂園）', '大多照常', '大多照常', G('ラクーア 東京ドームシティ'), '部分店休息'],
+        ['Ario 龜有', '9:00–20:00', '11:00–20:00', G('アリオ亀有'), '比較遠']
+      ]]
+    ],
+    sections: [
+      ['1/1 沒開，不用跑', [
+        '傳統百貨：三越、伊勢丹、高島屋、大丸、松坂屋、松屋、西武、東武、京王、小田急',
+        '新宿：丸井；LUMINE、NEWoMan 只有少數店開',
+        '池袋：PARCO、LUMINE',
+        '銀座、東京站：GINZA SIX、丸井、日比谷 Midtown、丸大樓、新丸大樓、KITTE',
+        '澀谷、原宿：Scramble Square、Hikarie、PARCO、Mark City、HARAKADO',
+        '上野 atre；六本木、麻布台、虎之門 Hills 大多數店休息'
+      ]]
+    ],
+    links: [
+      ['Lalaport 豐洲 元旦時間', 'https://mitsui-shopping-park.com/lalaport/toyosu/info/3680958.html'],
+      ['有明 Garden 元旦時間', 'https://ariake.shopping-sumitomo-rd.com/facility_notice/5146/'],
+      ['DiverCity 元旦時間', 'https://mitsui-shopping-park.com/divercity-tokyo/info/3717113.html'],
+      ['台場各商場整理', 'https://www.pluscolorful.com/odaiba-newyear/'],
+      ['池袋各商場整理', 'https://www.pluscolorful.com/ikebukuro-newyear/']
     ]
   },
 
