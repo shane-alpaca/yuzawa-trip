@@ -206,6 +206,7 @@ function render(i){
       <ol class="card">${b.steps.map((s,j) => row(s,i,j)).join('')}</ol>
     </div>
     <div class="col">
+      ${b.links ? `<div class="guides">${b.links.map(l => ext(l[1], esc(l[0])+' ↗')).join('')}</div>` : ''}
       ${b.img || b.route ? `<div class="card">${b.img ? `<button class="mapimg" data-img="${esc(b.img)}" aria-label="放大 ${esc(d.date)} 路線圖"><img src="maps/${esc(b.img)}.webp" alt="${esc(d.date)} 路線圖" loading="lazy"></button>` : ''}${b.route ? `<div class="pad">${ext(b.route, PIN+'用 Google Maps 開整天路線')}</div>` : ''}</div>` : ''}
       ${d.eat && d.eat.length ? `<div class="card"><h3 class="ttl">吃什麼</h3>${ul(d.eat)}</div>` : ''}
       ${b.extra && b.extra.length ? `<div class="card"><h3 class="ttl">其他選項</h3>${ul(b.extra)}</div>` : ''}
